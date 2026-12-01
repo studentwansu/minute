@@ -25,35 +25,34 @@ MIN:UTE는 국비 과정 최종 프로젝트로 만든 여행 숏폼 웹입니�
 | 게시판 권한 규칙 | 공지, 자유게시판, 문의, 신고, 숨김 주소별 권한 규칙, 관리자 권한 검사 방식 통일 | [WebSecurityConfig.java](https://github.com/studentwansu/minute/blob/main/backend/src/main/java/com/minute/security/config/WebSecurityConfig.java) |
 | 관리자 화면 틀 | 관리자 레이아웃, 공통 모달, 로그인한 사용자만 들어가는 보호 라우트, 게시판 관리 화면 | [adminLayout.jsx](https://github.com/studentwansu/minute/blob/main/frontend/src/layouts/adminLayout.jsx), [Modal.jsx](https://github.com/studentwansu/minute/blob/main/frontend/src/components/Modal/Modal.jsx), [ProtectedRoute.jsx](https://github.com/studentwansu/minute/blob/main/frontend/src/components/common/ProtectedRoute.jsx) |
 
+### 흐름 도식
+
+**1. 신고 처리 (자유게시판 글)**
+
+사용자가 글을 신고하면 자기 글과 중복 신고를 거른 뒤 저장하고, 관리자는 신고가 많은 글부터 보고 숨기거나 다시 보이게 합니다.
+
+<img src="./images/flow/board-flow-1-report.svg" width="900">
+
+**2. 문의 작성과 S3 첨부 파일 업로드**
+
+문의 글과 첨부 파일을 한 요청으로 받아, 글을 저장하고 파일은 S3에 올린 뒤 그 주소를 첨부 정보로 남깁니다.
+
+<img src="./images/flow/board-flow-2-qna-s3.svg" width="376">
+
+**3. 자유게시판 목록 쿼리 줄이기**
+
+글마다 따로 묻던 좋아요 여부와 신고 여부를, 그 페이지 글 번호를 모아 두 번에 묻도록 바꿨습니다.
+
+<img src="./images/flow/board-flow-3-list-query.svg" width="900">
+
 ## 프로젝트 소개 
 <img src="./images/4.png" width="900">
-
-## 프로젝트 개요  
-<img src="./images/5.png" width="900">
-
-## 기술 스택
-<img src="./images/6.png" width="900">
 
 ## 아키텍처 
 <img src="./images/7.png" width="900">
 
-## WBS 
-<img src="./images/8.png" width="900">
-
-## 요구사항 분석 
-<img src="./images/9.png" width="900">
-
 ## DB 설계 
 <img src="./images/10.png" width="900">
-
-## 피그마(사용자)
-<img src="./images/11.png" width="900">
-
-## 피그마(관리자)
-<img src="./images/12.png" width="900">
-
-## 담당 역할
-<img src="./images/13.png" width="900">
 
 ## 담당 기능 화면들
 <img src="./images/14.png" width="900">
@@ -76,9 +75,6 @@ MIN:UTE는 국비 과정 최종 프로젝트로 만든 여행 숏폼 웹입니�
 <img src="./images/22.png" width="900">
 
 <img src="./images/23.png" width="900">
-
-## 프로젝트 회고
-<img src="./images/24.png" width="900">
 
 ## 실행에 필요한 환경변수
 값은 저장소에 넣지 않습니다.
